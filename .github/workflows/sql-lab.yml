@@ -1,0 +1,40 @@
+name: SQL Concurrency Lab
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integration-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: 01-sql-concurrencia
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Start databases
+        run: docker compose up -d postgres mysql
+
+      - name: Run integration tests
+        run: docker compose run --build --rm python
+
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs postgres mysql
+
+      - name: Cleanup containers
+        if: always()
+        run: docker compose down -v
