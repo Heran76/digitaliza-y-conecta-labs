@@ -20,7 +20,7 @@ docker compose run --rm python --motor mysql
 ```
 
 ### 2. Qué debes comprobar
-Salida esperada, no resultados medidos:
+Resultados esperados y confirmados en dos ejecuciones:
 | Motor | Caso | Stock final | Pedidos confirmados |
 |---|---|---:|---:|
 | PostgreSQL | Vulnerable | -1 | 2 |
@@ -53,4 +53,4 @@ docker compose down
 Elimina únicamente los contenedores y la red de este proyecto. No se incluye una orden para borrar volúmenes o datos.
 
 ### Estado de verificación
-Código Python compilado y estructura YAML revisada en el entorno de creación. No se ha ejecutado contra PostgreSQL ni MySQL en dicho entorno: no dispone de Docker ni de los motores.
+Laboratorio verificado el 29 de diciembre de 2026 mediante dos ejecuciones consecutivas en Docker. Las cuatro comprobaciones han sido superadas en ambas ejecuciones. Consulta los [resultados documentados](./RESULTADOS.md).
