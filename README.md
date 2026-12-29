@@ -1,5 +1,7 @@
 # Digitaliza y Conecta Labs
 
+[![SQL Concurrency Lab](https://github.com/Heran76/digitaliza-y-conecta-labs/actions/workflows/sql-lab.yml/badge.svg?branch=main)](https://github.com/Heran76/digitaliza-y-conecta-labs/actions/workflows/sql-lab.yml)
+
 Repositorio de laboratorios prácticos de formación tecnológica,
 desarrollados por Antonio Heredia Morante.
 
